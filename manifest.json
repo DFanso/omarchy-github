@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "dfanso.github",
+  "name": "GitHub",
+  "version": "1.0.0",
+  "author": "dfanso",
+  "description": "Open PRs and unread notifications in the bar, with a contribution heatmap, PR CI status, review requests and notifications on click",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "GitHub",
+    "description": "Open PRs, CI status, review requests, notifications and a contribution heatmap via the gh CLI",
+    "category": "Developer",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "show": "both",
+      "intervalSec": 120,
+      "listLimit": 5,
+      "alertNotifications": true,
+      "alertCi": true
+    },
+    "schema": [
+      {
+        "key": "show",
+        "type": "enum",
+        "label": "Bar reading",
+        "options": ["both", "prs", "notifications", "icon"],
+        "defaultValue": "both",
+        "description": "What the bar shows next to the icon (both = open PRs · unread). Right-click the widget to cycle."
+      },
+      {
+        "key": "intervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 60,
+        "max": 3600,
+        "step": 30,
+        "defaultValue": 120,
+        "description": "How often to poll GitHub in the background via gh."
+      },
+      {
+        "key": "listLimit",
+        "type": "integer",
+        "label": "Rows per section",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "defaultValue": 5
+      },
+      {
+        "key": "alertNotifications",
+        "type": "boolean",
+        "label": "Desktop alert for new GitHub notifications",
+        "defaultValue": true
+      },
+      {
+        "key": "alertCi",
+        "type": "boolean",
+        "label": "Desktop alert when your PR's CI passes or fails",
+        "defaultValue": true
+      }
+    ]
+  }
+}
